@@ -11,19 +11,9 @@ export const PAGES: PagesConfig = {
     subtitle: "Personal notes, ideas and things I'm into.",
     isActive: true,
   },
-  projects: {
-    title: "Portfolio",
-    subtitle: "Things I've built.",
-    isActive: true,
-  },
   tags: {
     title: "Tags",
     subtitle: "Browse content by topic.",
-    isActive: true,
-  },
-  cv: {
-    title: "Curriculum Vitae",
-    subtitle: "A bit of my background.",
     isActive: true,
   },
 };

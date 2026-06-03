@@ -9,7 +9,7 @@ import type {
 export const SITE: SiteConfig = {
   website: "https://djalmajr.com/",
   author: "Djalma Jr.",
-  desc: "Personal site of Djalma Jr. — projects, portfolio and personal notes.",
+  desc: "Personal site of Djalma Jr. — notes, ideas and things I'm into.",
   title: "Djalma Jr.",
   ogImage: "avatar.jpg",
   postPerPage: 5,

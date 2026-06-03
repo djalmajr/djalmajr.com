@@ -8,13 +8,7 @@ import { getLocalizedEntries, slugFromId } from "../utils/localeContent";
 import { useTranslations, tplStr } from "../i18n";
 
 interface Props {
-  collection:
-    | "publications"
-    | "talks"
-    | "projects"
-    | "posts"
-    | "teaching"
-    | "all";
+  collection: "publications" | "talks" | "posts" | "teaching" | "all";
   title: string;
   subtitle?: string;
   entries?: any[];
@@ -32,7 +26,7 @@ const {
 const locale = Astro.currentLocale ?? "en";
 const t = useTranslations(locale);
 
-const isLocalized = collection === "projects" || collection === "posts";
+const isLocalized = collection === "posts";
 
 let entries: any[];
 if (manualEntries) {
@@ -48,9 +42,6 @@ if (manualEntries) {
 }
 
 const sortedEntries = entries.sort((a: any, b: any) => {
-  if (collection === "projects") {
-    return (a.data.title ?? "").localeCompare(b.data.title ?? "");
-  }
   const dateA = a.data.date ? new Date(a.data.date).getTime() : 0;
   const dateB = b.data.date ? new Date(b.data.date).getTime() : 0;
   return dateB - dateA;

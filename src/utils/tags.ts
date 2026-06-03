@@ -7,10 +7,9 @@ import { getLocalizedEntries, localeFromId, slugFromId } from "./localeContent";
  * aren't multiplied across translations.
  */
 export async function getAllTags() {
-  const projects = await getCollection("projects");
   const posts = await getCollection("posts");
 
-  const allEntries = [...projects, ...posts].filter(
+  const allEntries = posts.filter(
     entry => localeFromId(entry.id) === DEFAULT_LOCALE
   );
   const tags: Record<string, number> = {};
@@ -37,7 +36,6 @@ export async function getAllTags() {
 export async function getContentByTag(tag: string, locale: string) {
   const normalizedSearchTag = tag.toLowerCase();
 
-  const projects = await getLocalizedEntries("projects", locale);
   const posts = await getLocalizedEntries("posts", locale);
 
   const filterFn = (entry: any) => {
@@ -48,11 +46,6 @@ export async function getContentByTag(tag: string, locale: string) {
   };
 
   return [
-    ...projects.filter(filterFn).map(e => ({
-      ...e,
-      collection: "projects",
-      slug: slugFromId(e.id),
-    })),
     ...posts.filter(filterFn).map(e => ({
       ...e,
       collection: "posts",

@@ -2,7 +2,7 @@ import type { CollectionEntry } from "astro:content";
 import { getCollection, getEntry } from "astro:content";
 import { DEFAULT_LOCALE } from "../i18n/locales";
 
-type LocalizedCollection = "projects" | "posts";
+type LocalizedCollection = "posts";
 
 /** Strips the `<locale>/` prefix from a content entry id, leaving the slug. */
 export function slugFromId(id: string): string {

@@ -11,7 +11,7 @@ import { SITE } from "../config";
 import { useTranslations } from "../i18n";
 
 interface Props {
-  collection: "projects" | "posts";
+  collection: "posts";
   id: string;
 }
 
@@ -28,7 +28,7 @@ const { Content } = await render(entry);
 const detail = getDetailItem(entry, collection);
 
 const backHref = getRelativeLocaleUrl(locale, `/${collection}`);
-const backLabel = collection === "posts" ? t.nav.posts : t.nav.projects;
+const backLabel = t.nav.posts;
 
 const meta = [];
 if (detail.date) meta.push({ value: detail.date, icon: "Calendar" });
