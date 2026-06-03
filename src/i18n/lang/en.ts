@@ -40,7 +40,8 @@ export default {
     homeTitle: "Home",
     postsSubtitle: "Personal notes, ideas and things I'm into.",
     postsTitle: "Blog",
-    projectsSubtitle: "Things I've built.",
+    projectsSubtitle:
+      "A selection of things I've built worth mentioning — there are many more.",
     projectsTitle: "Portfolio",
     skills: "Skills",
     tagsSubtitle: "Browse content by topic.",

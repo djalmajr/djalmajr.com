@@ -1,43 +1,74 @@
 ---
 title: "Buntime"
-description: "Un runtime Bun con un pool de workers aislados, un sistema de plugins y un shell de micro-frontends, gestionado mediante un panel de control web y desplegado en Kubernetes."
-date: "2025-06-01"
+date: "2025-12-01"
+description: "Un solo proceso Bun que orquesta varias aplicaciones aisladas — con pool de workers, sistema de plugins y shell de micro-frontends."
 tags: ["bun", "hono", "runtime", "kubernetes", "typescript"]
+external_url: "https://buntime.djalmajr.dev"
 featured: true
 ---
 
-**Buntime** es un runtime Bun, desarrollado en Zomme, para ejecutar aplicaciones
-en un pool de workers aislados. Añade un sistema de plugins y un shell de
-micro-frontends, y se opera mediante un panel de control web. El código es un
-monorepo que abarca el runtime, el panel de control, los plugins principales y
-los Helm charts.
+¿Y si un solo proceso pudiera alojar toda una flota de aplicaciones sin que
+ninguna de ellas pudiera derribar a las demás? **Buntime** es un runtime Bun
+modular, desarrollado en Zomme, en el que un proceso orquesta varias aplicaciones
+aisladas — cada una en su propio worker Bun, con su propio heap y caché de
+módulos. Un fallo sigue siendo solo un fallo: nunca se propaga al runtime.
 
-## Qué hace
+## El problema que resuelve
 
-Buntime ejecuta aplicaciones como workers en un pool gestionado por LRU. Los
-workers pueden ser efímeros o persistentes, y cada uno está aislado. Está
-construido sobre [Bun](https://bun.sh) y [Hono](https://hono.dev). Un sistema de
-plugins proporciona las capacidades de la plataforma mediante descubrimiento
-automático, hooks `onInit`/`onRequest`/`onResponse`/`onShutdown`, un registro de
-servicios y modos persistente o serverless. Un shell de micro-frontends aloja
-las interfaces del operador y de las aplicaciones mediante iframes.
+Ejecutar muchas aplicaciones pequeñas suele forzar una mala decisión. Júntalas
+todas en un proceso y una sola petición defectuosa contamina a todas; sepáralas
+en servidores distintos y pagas por capacidad ociosa, enrutamiento duplicado y
+complejidad operativa. Buntime mantiene la densidad de un solo proceso y el
+aislamiento de radio de impacto de servidores separados: los workers se
+reutilizan mediante una caché LRU mientras el tráfico está caliente, o se
+ejecutan de forma efímera por petición cuando quieres un comportamiento
+serverless, con escalado a cero. Obtienes aislamiento sin el coste de un servidor
+por aplicación.
+
+## Una plataforma hecha de plugins
+
+Casi todo lo que hace Buntime es un plugin, y los plugins se descubren
+automáticamente — basta con añadir uno y se conecta solo. Cada plugin recibe el
+ciclo de vida completo de la petición mediante los hooks `onInit` / `onRequest`
+/ `onResponse` / `onShutdown`, puede publicar capacidades en un registro de
+servicios compartido, declarar el orden de dependencias, hacer hot reload en el
+sitio y ejecutarse en modo persistente o serverless. El conjunto que ya viene
+incluido cubre lo que una plataforma de verdad necesita: gateway, proxy,
+deployments, vhosts, autenticación (OIDC/JWT), autorización (XACML), logs,
+métricas, CORS, rate limiting, key-value y SQL.
+
+## Un shell para varias interfaces
+
+Buntime incluye un shell de micro-frontends construido sobre
+[Frame](https://github.com/djalmajr/frame) (`@zomme/frame`) que aloja tanto las
+interfaces del operador como las de las aplicaciones — cualquier app con
+entrypoint HTML — como iframes, inyectando el base path correcto para que las
+SPAs simplemente funcionen detrás del shell. En el día a día, lo controlas todo
+desde un panel de control web (**CPanel**): una SPA del operador en React +
+TanStack Router para gestionar workers, plugins y claves de API.
 
 ## Componentes
 
-- **Runtime** — pool de workers, enrutamiento multicapa, API REST y descubrimiento de servicios.
-- **CPanel** — SPA del operador (React + TanStack Router) para gestionar workers, plugins y claves de API.
-- **Plugins** — gateway, proxy, deployments, vhosts, authn (OIDC/JWT), authz (XACML), logs, métricas.
-- **Datos** — `@buntime/keyval` (similar a Deno KV), Turso/libSQL y una capa de base de datos con múltiples adaptadores.
-- **Operaciones** — Helm charts para Kubernetes, imágenes Docker, versionado dual y flujos de release en CI.
+- **Runtime** — el pool de workers, enrutamiento multicapa, API REST y descubrimiento de servicios.
+- **CPanel** — la SPA del operador para workers, plugins y claves de API.
+- **Plugins** — el conjunto de capacidades descubiertas automáticamente, desde gateway y autenticación hasta logs y rate limiting.
+- **Datos** — `@buntime/keyval` (un store similar a Deno KV), Turso/libSQL y una capa de base de datos con múltiples adaptadores.
+- **Operaciones** — Helm charts, imágenes Docker, versionado dual y flujos de release en CI.
+
+Sobre el runtime se asienta una plataforma multi-tenant de referencia: una
+implementación funcional con aprovisionamiento self-service y gestión de base de
+datos por tenant, que muestra cómo convertir Buntime en un producto real.
 
 ## Stack
 
 Bun, Hono, TypeScript, Biome y Playwright, con paquetes compartidos publicados
-en npm (`@zomme/bun-plugin-*`) y en JSR (`@buntime/shared`). Se despliega en
-Kubernetes mediante Helm.
+en npm (`@zomme/bun-plugin-*`) y en JSR (`@buntime/shared`). Se ejecuta en
+Kubernetes, desplegado mediante Helm.
 
-## Licencia
+## Disponibilidad
 
-Source-available bajo la [licencia O'Saasy](https://osaasy.dev): libre para usar
-y modificar, con los derechos de SaaS y alojamiento reservados al titular de los
-derechos de autor.
+- **Sitio**: [buntime.djalmajr.dev](https://buntime.djalmajr.dev)
+- **Código**: [github.com/djalmajr/buntime](https://github.com/djalmajr/buntime)
+- **Relacionado**: [Frame](https://github.com/djalmajr/frame) — el shell de micro-frontends sobre el que se construye
+
+Source-available bajo la [licencia O'Saasy](https://osaasy.dev).

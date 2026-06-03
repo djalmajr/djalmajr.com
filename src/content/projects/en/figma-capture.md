@@ -1,24 +1,36 @@
 ---
 title: "Figma Capture"
-description: "A Chrome extension that serializes a web page's DOM so you can paste it into Figma as editable layers."
 date: "2025-11-01"
+description: "A Chrome extension that copies any web page's DOM straight to your clipboard, ready to paste into Figma as editable layers."
 tags: ["chrome-extension", "figma", "dom", "typescript"]
 external_url: "https://github.com/djalmajr/figma-capture-extension"
 featured: false
 ---
 
-**Figma Capture** is a Chrome extension that serializes a web page's DOM and
-copies it to the clipboard, so it can be pasted into Figma as editable layers.
-Capture is a single click, with no popup and no configuration.
+Stop rebuilding live screens by hand. **Figma Capture** serializes the DOM of any
+web page and copies it to your clipboard, so you can paste it into Figma as
+editable layers — text, frames and structure intact. One click on the extension
+icon, no popup, no configuration.
 
-## Features
+## One click, nothing in the way
 
-- One-click DOM-to-clipboard capture.
-- Clipboard-only flow: no target file, no page reload, no URL changes.
-- The extension icon stays active while the capture toolbar is visible.
-- No data is collected or transmitted.
+Capture is a single click and the rest stays out of your way. The flow is
+clipboard-only: no target file to pick, no page reload, no URL changes. The
+extension icon stays active while the capture toolbar is visible, so you always
+know when you are capturing — and when you are done.
+
+## Private by default
+
+Nothing leaves your machine. Figma Capture collects no data and transmits
+nothing: the page goes from the DOM to your clipboard and that is the whole
+journey.
 
 ## Stack and license
 
-Built with TypeScript and bundled with Bun (`bun build.js`). Open source under
-the MIT license; load it unpacked from `chrome://extensions`.
+Built with TypeScript and bundled with Bun (`bun build.js`).
+
+## Availability
+
+- **Source**: [github.com/djalmajr/figma-capture-extension](https://github.com/djalmajr/figma-capture-extension)
+
+Open source under the MIT license; load it unpacked from `chrome://extensions`.
