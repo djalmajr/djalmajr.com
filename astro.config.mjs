@@ -38,7 +38,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   i18n: {
-    locales: ["en", "pt", "es"],
+    locales: ["en", "pt"],
     defaultLocale: "en",
     routing: {
       prefixDefaultLocale: false,
@@ -48,7 +48,7 @@ export default defineConfig({
     sitemap({
       i18n: {
         defaultLocale: "en",
-        locales: { en: "en", pt: "pt", es: "es" },
+        locales: { en: "en", pt: "pt" },
       },
     }),
   ],
